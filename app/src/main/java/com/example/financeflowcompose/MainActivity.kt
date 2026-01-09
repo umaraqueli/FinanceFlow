@@ -1,7 +1,6 @@
 package com.example.financeflowcompose
 
 import android.os.Bundle
-import android.widget.EditText
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -18,8 +17,13 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.*
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -51,12 +55,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             FinanceFlowComposeTheme {
                 val navController = rememberNavController()
-
+                val financeViewModel: FinanceViewModel = viewModel()
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavHost(navController = navController, startDestination = "home", modifier = Modifier.padding(innerPadding)){
                         composable("home"){
                             MainPage(
+                                viewModel = financeViewModel,
                                 onNavigateToFinances = { navController.navigate("finances") }
                             )
                         }
@@ -72,14 +77,15 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainPage(
-    modifier: Modifier = Modifier, viewModel: FinanceViewModel = viewModel(),
+    viewModel: FinanceViewModel,
+    modifier: Modifier = Modifier,
     onNavigateToFinances: () -> Unit
 ) {
 
     var value by remember { mutableStateOf("") }
     var date by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
-
+    var type by remember { mutableStateOf("") }
 
     Column(
         modifier = modifier
@@ -89,7 +95,10 @@ fun MainPage(
     ) {
 
 
-        DropdownNative()
+        DropdownNative(
+            selected = type,
+            onSelected = { type = it }
+        )
         OutlinedTextField(
             value = value,
             onValueChange = { value = it },
@@ -112,7 +121,21 @@ fun MainPage(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = {},
+            onClick = {
+                if (value.isBlank() || description.isBlank() || date.isBlank() || type.isBlank()) {
+                    return@Button
+                }
+                viewModel.saveEntry(
+                    type = type,
+                    value = value,
+                    date = date,
+                    description = description
+                )
+                value = ""
+                description = ""
+                date = ""
+                type = ""
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Salvar")
@@ -127,45 +150,45 @@ fun MainPage(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DropdownNative() {
+fun DropdownNative(
+    selected: String,
+    onSelected: (String) -> Unit
+) {
     var expanded by remember { mutableStateOf(false) }
-    var selected by remember { mutableStateOf("") }
 
     val tipos = listOf("Crédito", "Débito")
 
-    ExposedDropdownMenuBox(
+    OutlinedTextField(
+        value = selected,
+        onValueChange = {},
+        readOnly = true,
+        label = { Text("Tipo") },
+        trailingIcon = {
+            Icon(
+                imageVector = Icons.Default.ArrowDropDown,
+                contentDescription = null,
+                Modifier.clickable { expanded = true }
+            )
+        },
+        modifier = Modifier.fillMaxWidth()
+    )
+
+    DropdownMenu(
         expanded = expanded,
-        onExpandedChange = { expanded = !expanded }
+        onDismissRequest = { expanded = false },
+        modifier = Modifier.fillMaxWidth()
     ) {
+        tipos.forEach { type ->
+            DropdownMenuItem(
 
-        OutlinedTextField(
-            value = selected,
-            onValueChange = {},
-            readOnly = true,
-            label = { Text("Tipo") },
-            trailingIcon = {
-                ExposedDropdownMenuDefaults.TrailingIcon(expanded)
-            },
-            modifier = Modifier
-                .menuAnchor()
-                .fillMaxWidth()
-        )
+                onClick = {
+                    onSelected(type)
+                    expanded = false
+                },
+                text = ({ Text(text = type) }),
 
-        ExposedDropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false }
-        ) {
-            tipos.forEach { tipo ->
-                DropdownMenuItem(
-                    text = { Text(tipo) },
-                    onClick = {
-                        selected = tipo
-                        expanded = false
-                    }
-                )
-            }
+            )
         }
     }
 }
