@@ -59,6 +59,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.financeflowcompose.model.FinanceEntry
+import com.example.financeflowcompose.model.FinanceSummary
 import com.example.financeflowcompose.model.FinanceViewModel
 import com.example.financeflowcompose.ui.theme.FinanceFlowComposeTheme
 import java.text.NumberFormat
@@ -399,13 +400,14 @@ fun FinancesScreen(
     financeViewModel: FinanceViewModel
 ) {
     val entries = financeViewModel.entries
+    val summary = financeViewModel.summary
     Column(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        TotalFinances(entries = entries)
+        TotalFinances(summary = summary)
         if (entries.isEmpty()) {
             Box(
                 modifier = Modifier
@@ -486,20 +488,11 @@ fun FinanceItem(entry: FinanceEntry) {
 }
 
 @Composable
-fun TotalFinances(entries: List<FinanceEntry>, modifier: Modifier = Modifier) {
-    val totalIncome = remember(entries) {
-        entries.filter { it.isCreditType() }
-            .sumOf { it.amountAsDouble() }
-    }
-    val totalExpense = remember(entries) {
-        entries.filter { it.isDebitType() }
-            .sumOf { it.amountAsDouble() }
-    }
+fun TotalFinances(summary: FinanceSummary, modifier: Modifier = Modifier) {
     val formatter = remember { NumberFormat.getCurrencyInstance(Locale("pt", "BR")) }
-    val incomeText = formatter.format(totalIncome)
-    val expenseText = formatter.format(totalExpense)
-    val balance = totalIncome - totalExpense
-    val balanceText = formatter.format(balance)
+    val incomeText = formatter.format(summary.totalIncome)
+    val expenseText = formatter.format(summary.totalExpense)
+    val balanceText = formatter.format(summary.balance)
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -545,37 +538,9 @@ fun TotalFinances(entries: List<FinanceEntry>, modifier: Modifier = Modifier) {
                 Text(
                     text = balanceText,
                     fontWeight = FontWeight.Bold,
-                    color = if (balance >= 0) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.error
+                    color = if (summary.balance >= 0) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.error
                 )
             }
         }
     }
-}
-
-fun FinanceEntry.isCreditType(): Boolean {
-    val normalized = type.trim().lowercase(Locale.ROOT)
-    return normalized in setOf("crédito", "credito", "credit")
-}
-
-fun FinanceEntry.isDebitType(): Boolean {
-    val normalized = type.trim().lowercase(Locale.ROOT)
-    return normalized in setOf("débito", "debito", "debit")
-}
-
-fun FinanceEntry.amountAsDouble(): Double {
-    val raw = value.trim()
-    if (raw.isEmpty()) return 0.0
-
-    val normalized = when {
-        raw.contains(",") && raw.contains(".") -> {
-            raw.replace(".", "").replace(",", ".")
-        }
-        raw.contains(",") -> {
-            raw.replace(".", "").replace(",", ".")
-        }
-        else -> {
-            raw.replace(",", "")
-        }
-    }
-    return normalized.toDoubleOrNull() ?: 0.0
 }

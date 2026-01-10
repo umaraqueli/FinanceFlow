@@ -9,7 +9,7 @@
     <string name="tipo">Type</string>
     <string name="clique_para_selecionar">Click to Select</string>
     <string name="credito">Credit</string>
-    <string name="debito">Debt</string>
+    <string name="debito">Debit</string>
     <string name="selecione_um_tipo">Select a Type</string>
     <string name="valor">Value</string>
     <string name="data">Date</string>
