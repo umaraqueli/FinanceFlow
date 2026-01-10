@@ -1,3 +1,28 @@
 <resources>
     <string name="app_name">FinanceFlowCompose</string>
+    <string name="finance_flow_title">Finance Flow</string>
+    <string name="lancamentos">Lançamentos</string>
+    <string name="voltar">Voltar</string>
+    <string name="informe_um_valor">Informe um valor</string>
+    <string name="descricao">Descrição</string>
+    <string name="descricao_required">Informe uma descrição</string>
+    <string name="tipo">Tipo</string>
+    <string name="clique_para_selecionar">Clique para selecionar</string>
+    <string name="credito">Crédito</string>
+    <string name="debito">Débito</string>
+    <string name="selecione_um_tipo">Selecione um tipo</string>
+    <string name="valor">Valor</string>
+    <string name="data">Data</string>
+    <string name="selecione_uma_data">Selecione uma data</string>
+    <string name="ok">OK</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="toast_entry_saved">Lançamento salvo com sucesso!</string>
+    <string name="salvar">Salvar</string>
+    <string name="ver_lancamentos">Ver Lançamentos</string>
+    <string name="nenhum_lancamento">Nenhum lançamento encontrado!</string>
+    <string name="resumo">Resumo</string>
+    <string name="entradas">Entradas</string>
+    <string name="saidas">Saídas</string>
+    <string name="saldo">Saldo</string>
+    <string name="valor_prefix">Valor: %1$s</string>
 </resources>

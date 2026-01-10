@@ -39,7 +39,7 @@ class FinanceViewModel(application: Application) : AndroidViewModel(application)
                 date TEXT,
                 description TEXT
             )
-            """.trimIndent()
+            """
         )
     }
 
