@@ -480,7 +480,7 @@ fun FinanceItem(entry: FinanceEntry) {
             Text(
                 text = stringResource(R.string.valor_prefix, entry.value),
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
