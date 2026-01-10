@@ -1,6 +1,5 @@
 package com.example.financeflowcompose.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -11,33 +10,51 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val EspressoDarkColorScheme = darkColorScheme(
+    primary = EspressoPrimaryDark,
+    onPrimary = EspressoOnPrimaryDark,
+    primaryContainer = EspressoPrimaryContainerDark,
+    onPrimaryContainer = EspressoOnPrimaryContainerDark,
+    secondary = EspressoSecondaryDark,
+    onSecondary = EspressoOnSecondaryDark,
+    secondaryContainer = EspressoSecondaryContainerDark,
+    onSecondaryContainer = EspressoOnSecondaryContainerDark,
+    tertiary = EspressoTertiaryDark,
+    onTertiary = EspressoOnTertiaryDark,
+    background = EspressoBackgroundDark,
+    onBackground = EspressoOnBackgroundDark,
+    surface = EspressoSurfaceDark,
+    onSurface = EspressoOnSurfaceDark,
+    surfaceVariant = EspressoSurfaceVariantDark,
+    onSurfaceVariant = EspressoOnSurfaceVariantDark,
+    outline = EspressoOutlineDark
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val EspressoLightColorScheme = lightColorScheme(
+    primary = EspressoPrimaryLight,
+    onPrimary = EspressoOnPrimaryLight,
+    primaryContainer = EspressoPrimaryContainerLight,
+    onPrimaryContainer = EspressoOnPrimaryContainerLight,
+    secondary = EspressoSecondaryLight,
+    onSecondary = EspressoOnSecondaryLight,
+    secondaryContainer = EspressoSecondaryContainerLight,
+    onSecondaryContainer = EspressoOnSecondaryContainerLight,
+    tertiary = EspressoTertiaryLight,
+    onTertiary = EspressoOnTertiaryLight,
+    background = EspressoBackgroundLight,
+    onBackground = EspressoOnBackgroundLight,
+    surface = EspressoSurfaceLight,
+    onSurface = EspressoOnSurfaceLight,
+    surfaceVariant = EspressoSurfaceVariantLight,
+    onSurfaceVariant = EspressoOnSurfaceVariantLight,
+    outline = EspressoOutlineLight
 )
 
 @Composable
 fun FinanceFlowComposeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // Keep false to ensure the espresso palette is applied consistently
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -46,8 +63,8 @@ fun FinanceFlowComposeTheme(
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+        darkTheme -> EspressoDarkColorScheme
+        else -> EspressoLightColorScheme
     }
 
     MaterialTheme(
